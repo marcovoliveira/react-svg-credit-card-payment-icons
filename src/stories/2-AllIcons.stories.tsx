@@ -87,10 +87,10 @@ const meta = {
         component: `
 # All Available Icons
 
-Browse all 19 payment card icons in different visual styles.
+Browse all 20 payment icons in six visual styles.
 
 **Available Cards:**
-Alipay, American Express, Code, Diners, Discover, Elo, Generic, Hiper, Hipercard, JCB, Maestro, Mastercard, Mir, PayPal, Swish, UnionPay, Venmo, Visa
+Alipay, American Express, Code, CodeFront, Diners, Discover, Elo, Generic, Hiper, Hipercard, JCB, Maestro, Mastercard, Mir, PayPal, Pix, Swish, UnionPay, Venmo, Visa
 
 **Available Styles:**
 flat, flatRounded, logo, logoBorder, mono, monoOutline

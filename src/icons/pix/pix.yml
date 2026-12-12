@@ -1,0 +1,13 @@
+# Source: https://github.com/aaronfagan/svg-credit-card-payment-icons/pull/31
+type: Pix
+displayName: Pix
+iconAuthor: Ali Mohamed (alimkhodr)
+iconLicense: Apache-2.0 # The Pix mark belongs to Banco Central do Brasil.
+aliases: []
+testNumbers: []
+patterns:
+  full: null
+  prefix: null
+lengthRange: null
+formatPattern: null
+issuingCountries: [BR]

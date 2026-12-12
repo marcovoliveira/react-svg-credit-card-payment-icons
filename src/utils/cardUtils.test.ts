@@ -7,11 +7,18 @@ import {
   maskCardNumber,
   validateCardForType,
   getCardLengthRange,
+  getCardsByCountry,
   isCardNumberPotentiallyValid,
 } from './cardUtils';
 import { CARD_METADATA, type CardMetadata } from '../../generated/cardMetadata';
 
 describe('cardUtils', () => {
+  it('lists Pix for Brazil without treating it as a card network', () => {
+    expect(getCardsByCountry('BR', { includeGlobal: false })).toContain('Pix');
+    expect(getCardsByCountry('GLOBAL')).not.toContain('Pix');
+    expect(validateCardForType('4242424242424242', 'Pix')).toBe(false);
+  });
+
   describe('getCardType', () => {
     it('returns Generic for too short input', () => {
       expect(getCardType('4')).toBe('Generic');
