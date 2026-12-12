@@ -18,7 +18,7 @@ Starting in **v5.0.0**, you can import individual icons directly for optimal bun
 
 ## Why Use Direct Imports?
 
-The \`PaymentIcon\` component bundles **all 108 icons** (~700KB). If you only need a few card types, use direct imports to reduce bundle size by ~90%.
+The \`PaymentIcon\` component bundles **all 120 icons**. If you only need a few payment methods, use direct imports to reduce bundle size.
 
 ## Bundle Size Comparison
 
@@ -195,6 +195,7 @@ export const AllAvailableIcons: Story = {
           'Mastercard',
           'Mir',
           'Paypal',
+          'Pix',
           'Swish',
           'Unionpay',
           'Venmo',
@@ -223,7 +224,7 @@ import {
 } from 'react-svg-credit-card-payment-icons/icons/flat-rounded';`,
       },
       description: {
-        story: 'All 18 card types are available as named exports from each style path.',
+        story: 'All 20 payment icons are available as named exports from each style path.',
       },
     },
   },

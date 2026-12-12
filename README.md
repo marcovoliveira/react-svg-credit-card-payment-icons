@@ -10,7 +10,7 @@
 [![Contribute](https://img.shields.io/badge/-Contribute%20with%20a%20%E2%98%85!-%23ffd700)](https://github.com/marcovoliveira/react-svg-credit-card-payment-icons)
 [![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/marcovoliveira)
 
-SVG Credit Card & Payment Icons: 6 Styles, 80 Icons for React & React Native ⚛️
+SVG Credit Card & Payment Icons: 6 Styles, 120 Icons for React & React Native ⚛️
 
 A collection of SVG based credit card logo icons.
 Cross-platform React components with TypeScript support — works in both React (web) and React Native.
@@ -375,6 +375,7 @@ If the type does not exist, the default setting is generic. Type names are case-
 | `Mastercard` | <img src="./src/icons/mastercard/mastercard-flat-rounded.svg" width="80" alt="Mastercard"/>     |
 | `Mir`        | <img src="./src/icons/mir/mir-flat-rounded.svg" width="80" alt="Mir"/>                          |
 | `Paypal`     | <img src="./src/icons/paypal/paypal-flat-rounded.svg" width="80" alt="Paypal"/>                 |
+| `Pix`        | <img src="./src/icons/pix/pix-flat-rounded.svg" width="80" alt="Pix"/>                          |
 | `Swish`      | <img src="./src/icons/swish/swish-flat-rounded.svg" width="80" alt="Swish"/>                    |
 | `Unionpay`   | <img src="./src/icons/unionpay/unionpay-flat-rounded.svg" width="80" alt="Unionpay"/>           |
 | `Venmo`      | <img src="./src/icons/venmo/venmo-flat-rounded.svg" width="80" alt="Venmo"/>                    |
@@ -384,6 +385,8 @@ If the type does not exist, the default setting is generic. Type names are case-
 | `CodeFront`  | <img src="./src/icons/generic/code-front-flat-rounded.svg" width="80" alt="Code Front"/>     |
 
 Images from [`aaronfagan/svg-credit-card-payment-icons`](https://github.com/aaronfagan/svg-credit-card-payment-icons)
+
+The Pix SVGs come from [Ali Mohamed's contribution](https://github.com/aaronfagan/svg-credit-card-payment-icons/pull/31). Banco Central do Brasil owns the Pix mark and provides the original artwork in its [Pix brand manual](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/I_manual_uso_marca_pix.pdf).
 
 ### Available `formats`
 

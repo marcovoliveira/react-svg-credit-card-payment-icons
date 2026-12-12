@@ -76,6 +76,7 @@ import { VisaFlatRoundedIcon, VisaLogoIcon } from 'react-svg-credit-card-payment
         'Mastercard',
         'Mir',
         'Paypal',
+        'Pix',
         'Swish',
         'Unionpay',
         'Venmo',
