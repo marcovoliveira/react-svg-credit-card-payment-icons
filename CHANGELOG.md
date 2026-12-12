@@ -1,5 +1,11 @@
 # react-svg-credit-card-payment-icons
 
+## 6.2.0
+
+### Minor Changes
+
+- 741e478: Add Pix icons in all six styles for React and React Native. Use `<PaymentIcon type="Pix" />` to display Brazil's instant payment method.
+
 ## 6.1.0
 
 ### Minor Changes
