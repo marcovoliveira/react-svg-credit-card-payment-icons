@@ -223,6 +223,13 @@ describe('Unified Icon Components (Dynamic Tests)', () => {
   });
 
   describe('Variant prop on components with variants', () => {
+    it('HipercardIcon selects the Hiper variant in the requested format', () => {
+      const { container, rerender } = render(<UnifiedIcons.HiperLogoIcon />);
+      const expected = container.innerHTML;
+      rerender(<UnifiedIcons.HipercardIcon format="logo" variant="Hiper" />);
+      expect(container.innerHTML).toBe(expected);
+    });
+
     it('HipercardFlatIcon accepts Hiper variant', () => {
       const { container: container1 } = render(<UnifiedIcons.HipercardFlatIcon />);
       expect(container1.querySelector('svg')).toBeInTheDocument();
