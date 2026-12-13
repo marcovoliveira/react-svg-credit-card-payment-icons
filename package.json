@@ -57,7 +57,22 @@
         "require": "./dist/icons/*.js"
       }
     },
+    "./native/*": {
+      "types": "./dist/native/*.d.ts",
+      "import": "./dist/native/*.mjs",
+      "require": "./dist/native/*.js"
+    },
+    "./index.native": {
+      "types": "./dist/index.native.d.ts",
+      "import": "./dist/index.native.mjs",
+      "require": "./dist/index.native.js"
+    },
     "./*": {
+      "react-native": {
+        "types": "./dist/native/*.d.ts",
+        "import": "./dist/native/*.mjs",
+        "require": "./dist/native/*.js"
+      },
       "browser": {
         "types": "./dist/*.d.ts",
         "import": "./dist/*.mjs",
@@ -88,7 +103,7 @@
     "test:coverage": "jest --coverage",
     "test:storybook": "vitest --project=storybook",
     "prebuild": "pnpm run generate",
-    "build": "tsup && node -e \"const fs=require('fs'); fs.writeFileSync('dist/index.native.js', \\\"'use strict';\\\\nmodule.exports = require('./native/index.js');\\\\n\\\"); fs.writeFileSync('dist/index.native.mjs', \\\"export * from './native/index.mjs';\\\\nexport { default } from './native/index.mjs';\\\\n\\\");\"",
+    "build": "tsup",
     "prestorybook": "pnpm run generate",
     "storybook": "storybook dev -p 6006",
     "prebuild-storybook": "pnpm run generate",

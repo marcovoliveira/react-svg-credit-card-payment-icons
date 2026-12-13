@@ -177,37 +177,23 @@ Available import paths:
 
 ### React Native Usage
 
-The package is cross-platform. React Native bundlers (Metro) automatically resolve the native entry via the `"react-native"` export condition — **you use the same imports as web**:
+Install `react-native-svg` in your app. With the `react-native` export condition enabled, Metro selects native components for root, format and vendor imports. The icons accept `SvgProps` from `react-native-svg`.
 
 ```tsx
-import { PaymentIcon } from 'react-svg-credit-card-payment-icons';
-
-const App = () => {
-  return <PaymentIcon type="Visa" format="flatRounded" width={100} />;
-};
-```
-
-All options (unified icons, format-specific, vendor imports) work identically:
-
-```tsx
-// Unified icons
-import { VisaIcon } from 'react-svg-credit-card-payment-icons';
-
-// Format-specific path imports
+import { PaymentIcon, VisaIcon, VisaFlatIcon } from 'react-svg-credit-card-payment-icons';
 import { Visa } from 'react-svg-credit-card-payment-icons/icons/flat-rounded';
+import { VisaLogoIcon } from 'react-svg-credit-card-payment-icons/visa';
+
+const App = () => <VisaIcon format="flatRounded" width={78} height={50} />;
 ```
 
-You can also use the explicit `/native` imports if needed:
+For TypeScript with `moduleResolution: "bundler"`, include `"react-native"` in `compilerOptions.customConditions` to select the native types. You can also use explicit native imports without configuring conditions.
 
 ```tsx
-// Explicit native entry
-import { PaymentIcon } from 'react-svg-credit-card-payment-icons/native';
-
-// Explicit native format-specific imports
+import { PaymentIcon, VisaIcon } from 'react-svg-credit-card-payment-icons/native';
 import { Visa } from 'react-svg-credit-card-payment-icons/native/icons/flat';
+import { VisaLogoIcon } from 'react-svg-credit-card-payment-icons/native/visa';
 ```
-
-> **Requirements:** `react-native-svg` must be installed in your project. The native components use `<Svg>`, `<Path>`, `<G>`, etc. from `react-native-svg` instead of DOM `<svg>` elements.
 
 ### Card Variants and Aliases
 
