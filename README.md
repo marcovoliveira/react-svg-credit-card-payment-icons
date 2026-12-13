@@ -15,6 +15,20 @@ SVG Credit Card & Payment Icons: 6 Styles, 120 Icons for React & React Native �
 A collection of SVG based credit card logo icons.
 Cross-platform React components with TypeScript support — works in both React (web) and React Native.
 
+## Contributors
+
+Thank you to everyone who has [contributed to this project](https://github.com/marcovoliveira/react-svg-credit-card-payment-icons/graphs/contributors), including the artists behind the icons.
+
+[Aaron Fagan](https://github.com/aaronfagan) ·
+[Ali Mohamed](https://github.com/alimkhodr) ·
+[Cody Bromley](https://github.com/codybrom) ·
+[Dalton Spranger](https://github.com/dspranger) ·
+[Jon Sakas](https://github.com/jsakas) ·
+[Marco Veríssimo Oliveira](https://github.com/marcovoliveira) ·
+[Tancredi Trugenberger](https://github.com/tancredi) ·
+[Thor Anderberg Nilsson](https://github.com/ThorANilsson) ·
+[William Entriken](https://github.com/fulldecent)
+
 ## [Live Demo](https://marcovoliveira.github.io/react-svg-credit-card-payment-icons/?path=/docs/1-getting-started-quick-start--docs)
 
 ## 💿 Installation
