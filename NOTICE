@@ -1,0 +1,21 @@
+react-svg-credit-card-payment-icons
+
+This package includes React and React Native components, card utilities and
+SVG artwork. Code previously distributed under MIT by Marco Veríssimo
+Oliveira and contributors retains the notice in licenses/MIT.txt.
+
+The icon collection is based on SVG Credit Card & Payment Icons by Aaron
+Fagan and contributors, distributed under the Apache License 2.0.
+https://github.com/aaronfagan/svg-credit-card-payment-icons
+
+This project reorganizes the SVGs by vendor, adds icons and variants, and
+transforms the artwork into components for web and native rendering.
+
+Additional artwork credits
+- Adrian Rubio contributed updates to Mastercard, Maestro and Visa.
+- Thor Anderberg Nilsson contributed Swish.
+- Dalton Spranger contributed Venmo using the Simple Icons wordmark (CC0-1.0).
+- Ali Mohamed adapted Banco Central do Brasil's Pix artwork for all six styles.
+  https://github.com/aaronfagan/svg-credit-card-payment-icons/pull/31
+
+All trademarks remain the property of their respective owners.
