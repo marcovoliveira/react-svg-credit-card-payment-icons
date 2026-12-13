@@ -1,6 +1,6 @@
 {
   "name": "react-svg-credit-card-payment-icons",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "version": "6.2.0",
   "description": "React components library with 6 styles, 120 icons, TypeScript support, and a variety of types and formats for easy integration into React applications.",
   "repository": {
@@ -71,7 +71,10 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "licenses/MIT.txt"
   ],
   "scripts": {
     "prepare": "npm run build",
