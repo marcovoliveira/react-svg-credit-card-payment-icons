@@ -1,5 +1,12 @@
 # react-svg-credit-card-payment-icons
 
+## 6.2.1
+
+### Patch Changes
+
+- b36896c: Declare Apache-2.0 for the package going forward. Include the MIT notice for earlier code and artwork credits in the npm package. Earlier releases keep their original terms.
+- c107385: Expose unified icons, aliases, format-specific icons and vendor imports on React Native with native SVG props. Fix the native ESM entry and honor the documented variant prop on unified icons on both platforms.
+
 ## 6.2.0
 
 ### Minor Changes
