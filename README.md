@@ -4,6 +4,7 @@
 [![TypeScript](https://badgen.net/npm/types/env-var)](http://www.typescriptlang.org/)
 [![​npm​](https://img.shields.io/npm/dm/react-svg-credit-card-payment-icons)](https://www.npmjs.com/package/react-svg-credit-card-payment-icons)
 [![Tests](https://img.shields.io/badge/tests-passing-brightgreen)](https://github.com/marcovoliveira/react-svg-credit-card-payment-icons)
+[![OpenSSF Criticality Score 0.40251 out of 1](https://img.shields.io/badge/OpenSSF%20Criticality%20Score-0.40251%20%2F%201-blue)](https://github.com/ossf/criticality_score#criticality-score)
 [![React Native](https://img.shields.io/badge/React%20Native-supported-blue?logo=react)](https://github.com/marcovoliveira/react-svg-credit-card-payment-icons)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 [![GitHub stars](https://img.shields.io/github/stars/marcovoliveira/react-svg-credit-card-payment-icons.svg?style=social)](https://github.com/marcovoliveira/react-svg-credit-card-payment-icons)
@@ -14,6 +15,8 @@ SVG Credit Card & Payment Icons: 6 Styles, 120 Icons for React & React Native �
 
 A collection of SVG based credit card logo icons.
 Cross-platform React components with TypeScript support — works in both React (web) and React Native.
+
+The OpenSSF Criticality Score badge shows the December 29, 2026 snapshot for v6.2.1, calculated with the default v2.0.4 configuration.
 
 ## Contributors
 
