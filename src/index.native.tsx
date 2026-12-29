@@ -134,3 +134,5 @@ export * as logo from '../generated/icons-native/logo';
 export * as logoBorder from '../generated/icons-native/logo-border';
 export * as mono from '../generated/icons-native/mono';
 export * as monoOutline from '../generated/icons-native/mono-outline';
+
+export * from '../generated/unifiedIconsNative';

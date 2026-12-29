@@ -26,7 +26,11 @@ const exportsMap = (
 const isNative = (path: string): boolean => path.includes('/native/');
 
 describe('package.json exports map', () => {
-  describe.each(['.', './icons/*'])('subpath %s', (subpath) => {
+  describe.each([
+    ['.', './native'],
+    ['./icons/*', './native/icons/*'],
+    ['./*', './native/*'],
+  ])('subpath %s', (subpath, explicit) => {
     const entry = exportsMap[subpath] as ConditionalExports;
 
     it('serves the web build on the default condition (not React Native)', () => {
@@ -36,11 +40,18 @@ describe('package.json exports map', () => {
     });
 
     it('still serves the native build on the react-native condition', () => {
-      expect(isNative(entry['react-native'].import)).toBe(true);
+      expect(entry['react-native']).toEqual(exportsMap[explicit]);
+      for (const field of ['types', 'import', 'require'] as const) {
+        expect(isNative(entry['react-native'][field])).toBe(true);
+      }
     });
   });
 
-  it('exposes an explicit ./native entry for React Native consumers', () => {
-    expect(isNative((exportsMap['./native'] as ExportTarget).import)).toBe(true);
+  it('keeps the legacy index.native path available under either condition', () => {
+    expect(exportsMap['./index.native']).toEqual({
+      types: './dist/index.native.d.ts',
+      import: './dist/index.native.mjs',
+      require: './dist/index.native.js',
+    });
   });
 });

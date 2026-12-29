@@ -492,7 +492,12 @@ function generateIndexFile(
   fs.writeFileSync(path.join(tempDir, 'index.ts'), indexContent);
 }
 
-function generateUnifiedIconsFile(vendors: string[], styles: string[]): void {
+function generateUnifiedIconsFile(vendors: string[], styles: string[], iconsDir: string): void {
+  const native = iconsDir === NATIVE_DIR;
+  const propsType = native ? 'SvgProps' : 'SVGProps<SVGSVGElement>';
+  const propsImport = native
+    ? "import type { SvgProps } from 'react-native-svg';"
+    : "import type { SVGProps } from 'react';";
   const componentEntries: string[] = [];
   const exportNames: string[] = [];
   const styleNameMappings = generateStyleNameMappings(styles);
@@ -505,7 +510,7 @@ function generateUnifiedIconsFile(vendors: string[], styles: string[]): void {
     const availableFormats: string[] = [];
     const availableFormatsCamelCase: string[] = [];
     for (const style of styles) {
-      const componentPath = path.join(TEMP_DIR, style, `${componentName}.tsx`);
+      const componentPath = path.join(iconsDir, style, `${componentName}.tsx`);
       if (fs.existsSync(componentPath)) {
         const camelCase = style.replace(/-(.)/g, (_, c) => c.toUpperCase());
         availableFormats.push(style);
@@ -519,6 +524,15 @@ function generateUnifiedIconsFile(vendors: string[], styles: string[]): void {
     // Build vendor-specific format type union (camelCase)
     const vendorFormatTypeUnion = availableFormatsCamelCase.map((s) => `'${s}'`).join(' | ');
     const defaultStyleCamelCase = availableFormatsCamelCase[0]; // Use first available format as default
+
+    // Check if this vendor has variants
+    const vendorVariants = getVariantsFromYAML(vendor);
+    const variantAliases = vendorVariants.map((v) => pascalCase(v.alias));
+    const hasVariants = variantAliases.length > 0;
+    const variantUnion = hasVariants ? variantAliases.map((v) => `'${v}'`).join(' | ') : 'never';
+
+    const variantProp = hasVariants ? `; variant?: ${variantUnion}` : '';
+    const lookup = hasVariants ? `[variant || '${componentName}']` : componentName;
 
     const unifiedComponent = `/**
  * ${componentName} payment icon with dynamic format selection.
@@ -536,22 +550,16 @@ function generateUnifiedIconsFile(vendors: string[], styles: string[]): void {
  * \`\`\`
  */
 export function ${componentName}Icon({
-  format = '${defaultStyleCamelCase}',
+  format = '${defaultStyleCamelCase}',${hasVariants ? '\n  variant,' : ''}
   ...props
-}: { format?: ${vendorFormatTypeUnion} } & SVGProps<SVGSVGElement>): JSX.Element {
-  const Component = formatMappings[format]?.${componentName};
+}: { format?: ${vendorFormatTypeUnion}${variantProp} } & ${propsType}): JSX.Element {
+  const Component = formatMappings[format]?.${lookup};
   if (!Component) throw new Error(\`${componentName} not available in format: \${format}\`);
   return <Component {...props} />;
 }`;
 
     componentEntries.push(unifiedComponent);
     exportNames.push(`${componentName}Icon`);
-
-    // Check if this vendor has variants
-    const vendorVariants = getVariantsFromYAML(vendor);
-    const variantAliases = vendorVariants.map((v) => pascalCase(v.alias));
-    const hasVariants = variantAliases.length > 0;
-    const variantUnion = hasVariants ? variantAliases.map((v) => `'${v}'`).join(' | ') : 'never';
 
     // Generate style-specific icon components (e.g., VisaFlatIcon, VisaLogoIcon)
     // Only for formats that actually exist for this vendor
@@ -568,7 +576,7 @@ export function ${componentName}Icon({
  * @param variant - Optional variant: ${variantAliases.join(', ')}
  * @alias ${componentName} from 'react-svg-credit-card-payment-icons/icons/${formatKey}'
  */
-export function ${componentName}${styleConfig.suffix}Icon({ variant, ...props }: { variant?: ${variantUnion} } & SVGProps<SVGSVGElement>): JSX.Element {
+export function ${componentName}${styleConfig.suffix}Icon({ variant, ...props }: { variant?: ${variantUnion} } & ${propsType}): JSX.Element {
   const componentKey = variant || '${componentName}';
   const Component = formatMappings.${formatKeyCamelCase}[componentKey];
   if (!Component) throw new Error(\`\${componentKey} not available in format: ${formatKeyCamelCase}\`);
@@ -579,7 +587,7 @@ export function ${componentName}${styleConfig.suffix}Icon({ variant, ...props }:
  * ${componentName} ${styleConfig.suffix} icon.
  * @alias ${componentName} from 'react-svg-credit-card-payment-icons/icons/${formatKey}'
  */
-export function ${componentName}${styleConfig.suffix}Icon(props: SVGProps<SVGSVGElement>): JSX.Element {
+export function ${componentName}${styleConfig.suffix}Icon(props: ${propsType}): JSX.Element {
   const Component = formatMappings.${formatKeyCamelCase}.${componentName};
   if (!Component) throw new Error(\`${componentName} not available in format: ${formatKeyCamelCase}\`);
   return <Component {...props} />;
@@ -594,7 +602,7 @@ export function ${componentName}${styleConfig.suffix}Icon(props: SVGProps<SVGSVG
       const aliasName = pascalCase(alias);
       const aliasComponent = `
 /** @alias ${componentName}Icon */
-export function ${aliasName}Icon(props: { format?: ${vendorFormatTypeUnion} } & SVGProps<SVGSVGElement>): JSX.Element {
+export function ${aliasName}Icon(props: { format?: ${vendorFormatTypeUnion}${variantProp} } & ${propsType}): JSX.Element {
   return <${componentName}Icon {...props} />;
 }`;
       componentEntries.push(aliasComponent);
@@ -602,15 +610,14 @@ export function ${aliasName}Icon(props: { format?: ${vendorFormatTypeUnion} } & 
     }
 
     // Handle variants
-    const variants = getVariantsFromYAML(vendor);
-    for (const variantInfo of variants) {
+    for (const variantInfo of vendorVariants) {
       const variantName = pascalCase(variantInfo.alias);
 
       // Check which formats exist for this variant
       const variantAvailableFormats: string[] = [];
       const variantAvailableFormatsCamelCase: string[] = [];
       for (const style of styles) {
-        const componentPath = path.join(TEMP_DIR, style, `${variantName}.tsx`);
+        const componentPath = path.join(iconsDir, style, `${variantName}.tsx`);
         if (fs.existsSync(componentPath)) {
           const camelCase = style.replace(/-(.)/g, (_, c) => c.toUpperCase());
           variantAvailableFormats.push(style);
@@ -635,7 +642,7 @@ export function ${aliasName}Icon(props: { format?: ${vendorFormatTypeUnion} } & 
 export function ${variantName}Icon({
   format = '${variantDefaultStyleCamelCase}',
   ...props
-}: { format?: ${variantFormatTypeUnion} } & SVGProps<SVGSVGElement>): JSX.Element {
+}: { format?: ${variantFormatTypeUnion} } & ${propsType}): JSX.Element {
   const Component = formatMappings[format]?.${variantName};
   if (!Component) throw new Error(\`${variantName} not available in format: \${format}\`);
   return <Component {...props} />;
@@ -655,7 +662,7 @@ export function ${variantName}Icon({
  * ${variantName} ${styleConfig.suffix} icon (variant).
  * @alias ${variantName} from 'react-svg-credit-card-payment-icons/icons/${formatKey}'
  */
-export function ${variantName}${styleConfig.suffix}Icon(props: SVGProps<SVGSVGElement>): JSX.Element {
+export function ${variantName}${styleConfig.suffix}Icon(props: ${propsType}): JSX.Element {
   const Component = formatMappings.${formatKeyCamelCase}.${variantName};
   if (!Component) throw new Error(\`${variantName} not available in format: ${formatKeyCamelCase}\`);
   return <Component {...props} />;
@@ -670,7 +677,7 @@ export function ${variantName}${styleConfig.suffix}Icon(props: SVGProps<SVGSVGEl
   const imports = styles
     .map((style) => {
       const camelCase = style.replace(/-(.)/g, (_, c) => c.toUpperCase());
-      return `import * as ${camelCase} from './icons/${style}';`;
+      return `import * as ${camelCase} from './${path.basename(iconsDir)}/${style}';`;
     })
     .join('\n');
 
@@ -687,7 +694,7 @@ export function ${variantName}${styleConfig.suffix}Icon(props: SVGProps<SVGSVGEl
 
   const unifiedFileContent = `// Auto-generated unified icon components with format selection
 import * as React from 'react';
-import type { SVGProps } from 'react';
+${propsImport}
 import type { JSX } from 'react';
 ${imports}
 
@@ -701,13 +708,13 @@ ${componentEntries.join('\n')}
 `;
 
   const generatedDir = 'generated';
-  const unifiedPath = path.join(generatedDir, 'unifiedIcons.tsx');
+  const unifiedPath = path.join(generatedDir, native ? 'unifiedIconsNative.tsx' : 'unifiedIcons.tsx');
   fs.writeFileSync(unifiedPath, unifiedFileContent);
   console.log(`\n✅ Generated unified icon components! (${exportNames.length} components)`);
 }
 
-function generateVendorExports(vendors: string[], styles: string[]): void {
-  const vendorDir = path.join(TEMP_DIR, 'vendors');
+function generateVendorExports(vendors: string[], styles: string[], iconsDir: string): void {
+  const vendorDir = path.join(iconsDir, 'vendors');
   if (!fs.existsSync(vendorDir)) {
     fs.mkdirSync(vendorDir, { recursive: true });
   }
@@ -725,7 +732,7 @@ function generateVendorExports(vendors: string[], styles: string[]): void {
 
     // Check which formats actually exist for this vendor
     for (const [, styleConfig] of Object.entries(styleNames)) {
-      const componentPath = path.join(TEMP_DIR, styleConfig.dir, `${componentName}.tsx`);
+      const componentPath = path.join(iconsDir, styleConfig.dir, `${componentName}.tsx`);
       if (fs.existsSync(componentPath)) {
         vendorExports.push(
           `export { default as ${componentName}${styleConfig.suffix}Icon } from '../${styleConfig.dir}/${componentName}';`
@@ -924,11 +931,10 @@ async function main(): Promise<void> {
   // Generate lightweight card metadata file
   generateCardMetadataFile(vendors);
 
-  // Generate unified icon components with format selection
-  generateUnifiedIconsFile(vendors, STYLES);
-
-  // Generate vendor-specific exports
-  generateVendorExports(vendors, STYLES);
+  for (const iconsDir of [TEMP_DIR, NATIVE_DIR]) {
+    generateUnifiedIconsFile(vendors, STYLES, iconsDir);
+    generateVendorExports(vendors, STYLES, iconsDir);
+  }
 
   console.log('\n✅ All components generated (web + native)!');
 }
