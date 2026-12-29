@@ -853,6 +853,12 @@ ${metadataEntries.join(',\n')}
 }
 
 async function main(): Promise<void> {
+  if (process.argv.slice(2).includes('--clean')) {
+    for (const directory of [TEMP_DIR, NATIVE_DIR]) {
+      fs.rmSync(path.resolve(directory), { recursive: true, force: true });
+    }
+  }
+
   // Discover all available styles from the filesystem
   const STYLES = discoverStyles();
   console.log(`\n📦 Discovered ${STYLES.length} styles: ${STYLES.join(', ')}\n`);

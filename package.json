@@ -93,7 +93,7 @@
   ],
   "scripts": {
     "prepare": "npm run build",
-    "generate": "rm -rf generated/icons generated/icons-native && tsx scripts/generate-components.ts",
+    "generate": "tsx scripts/generate-components.ts --clean",
     "dev": "tsx watch --clear-screen=false --exclude 'generated/**' --include 'src/icons/**/*.{yml,yaml,svg}' scripts/generate-components.ts",
     "pretypecheck": "pnpm run generate",
     "typecheck": "tsc --noEmit",
