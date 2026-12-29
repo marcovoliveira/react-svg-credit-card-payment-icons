@@ -423,6 +423,12 @@ If the format is not specified, the default setting is flat.
 
 - On React Native, components use `react-native-svg` elements and accept `SvgProps` from that package.
 
+## License
+
+This package is distributed under the [Apache License 2.0](./LICENSE). This applies to releases containing this notice. Earlier releases keep their original terms. Code previously distributed under MIT retains its [MIT notice](./licenses/MIT.txt).
+
+See [NOTICE](./NOTICE) for artwork credits. Payment names and logos belong to their respective owners. The license does not grant trademark rights.
+
 ## Contributing
 
 Contributions are welcome! Please open an issue or submit a pull request on GitHub.
